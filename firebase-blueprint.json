@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with balances and payment settings in Crypto Endpoint",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID" },
+        "email": { "type": "string", "format": "email", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User full name" },
+        "tier": { "type": "string", "description": "Verification tier" },
+        "momoNumber": { "type": "string", "description": "Primary mobile money number" },
+        "balanceGhs": { "type": "number", "description": "Fiat balance in GHS" },
+        "balanceUsdt": { "type": "number", "description": "USDT balance" },
+        "balanceBtc": { "type": "number", "description": "BTC balance" },
+        "balanceEth": { "type": "number", "description": "ETH balance" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp via serverTimestamp()" }
+      },
+      "required": ["userId", "email", "balanceGhs", "balanceUsdt", "balanceBtc", "balanceEth", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Crypto buy, sell, or swap order with complete payment gateway details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "type": { "type": "string", "enum": ["BUY", "SELL", "SWAP"], "description": "Order type" },
+        "asset": { "type": "string", "description": "Asset or asset pair" },
+        "amountCrypto": { "type": "number", "description": "Crypto volume" },
+        "amountFiat": { "type": "number", "description": "Fiat value in GHS" },
+        "gateway": { "type": "string", "description": "Payment gateway or method" },
+        "accountNumber": { "type": "string", "description": "Payment account or wallet address" },
+        "accountName": { "type": "string", "description": "Payment recipient or account name" },
+        "status": { "type": "string", "enum": ["Pending", "Completed", "Cancelled"], "description": "Processing status" },
+        "reference": { "type": "string", "description": "Transaction reference code" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp via serverTimestamp()" }
+      },
+      "required": ["userId", "type", "asset", "amountCrypto", "amountFiat", "gateway", "status", "reference", "createdAt"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Saved payment method such as MTN Mobile Money, Telecel Cash, or Bank account",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "type": { "type": "string", "enum": ["MOBILE_MONEY", "BANK"], "description": "Method category" },
+        "provider": { "type": "string", "description": "Provider name" },
+        "accountNumber": { "type": "string", "description": "Account number / phone number" },
+        "accountName": { "type": "string", "description": "Account holder name" },
+        "isDefault": { "type": "boolean", "description": "Whether this is default payment method" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp via serverTimestamp()" }
+      },
+      "required": ["userId", "type", "provider", "accountNumber", "accountName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile and financial balances"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Orders and exchange transactions for the user"
+    },
+    "/users/{userId}/payment_methods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Saved payment methods for fiat deposit/withdrawal"
+    }
+  }
+}

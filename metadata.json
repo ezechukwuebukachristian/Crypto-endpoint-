@@ -1,0 +1,6 @@
+{
+  "name": "Crypto Endpoint",
+  "description": "Real-time Crypto-to-Fiat exchange endpoint with Mobile Money, escrow swaps, portfolio tracking, and AI market assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
